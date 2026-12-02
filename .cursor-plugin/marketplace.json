@@ -1,0 +1,13 @@
+{
+  "name": "vibe-soc-local",
+  "owner": {
+    "name": "siliconpeasant"
+  },
+  "plugins": [
+    {
+      "name": "agentic-soc",
+      "source": "./plugin/agentic-soc",
+      "description": "Agentic SoC workflows for RTL planning, verification, and handoff."
+    }
+  ]
+}

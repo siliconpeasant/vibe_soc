@@ -65,6 +65,8 @@ vibe_soc/
 
 ## 快速开始
 
+可从当前仓库安装 [Agentic SoC](plugin/agentic-soc/README.md) 到 Codex、Claude Code、Cursor 或 ChatGPT Desktop。插件提供 SoC 工作流技能。本机 EDA 的 MCP 配置见安装指南。
+
 ```bash
 # 检查工具链环境
 source scripts/setup.sh

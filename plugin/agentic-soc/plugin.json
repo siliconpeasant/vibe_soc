@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agentic-soc",
+  "version": "0.1.0",
+  "description": "Plan and review SoC RTL changes, verification, and handoff with reusable workflow skills.",
+  "author": {
+    "name": "siliconpeasant",
+    "url": "https://github.com/siliconpeasant"
+  },
+  "repository": "https://github.com/siliconpeasant/vibe_soc",
+  "license": "MIT",
+  "keywords": ["soc", "rtl", "verification", "eda"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "interface": {
+        "displayName": "Agentic SoC",
+        "shortDescription": "SoC design workflows",
+        "longDescription": "Plan an RTL change, identify the verification evidence it needs, and prepare a handoff. The skills work from design notes and reports you provide. Running EDA requires a separately configured local vibe_soc checkout and toolchain. The plugin ID is agentic-soc, an open-source plugin in siliconpeasant/vibe_soc. The private GitHub repository siliconpeasant/agentic-soc is a separate project. This plugin does not use, include, or distribute any of its code or issues.",
+        "developerName": "siliconpeasant",
+        "category": "Developer Tools",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/composer-icon.png",
+        "composerIconDark": "./assets/composer-icon-dark.png",
+        "defaultPrompt": [
+          "Turn these RTL requirements into a review and verification checklist.",
+          "Review this SoC handoff and identify the missing evidence."
+        ]
+      }
+    }
+  }
+}
