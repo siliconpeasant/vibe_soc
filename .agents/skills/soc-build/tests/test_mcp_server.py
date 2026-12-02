@@ -26,7 +26,7 @@ class SocBuildMcpTest(unittest.TestCase):
         self.env_patcher.start()
         self.tempdir = tempfile.TemporaryDirectory()
         self.module_dir = Path(self.tempdir.name)
-        (self.module_dir / "Makefile").write_text("all:\n\t@true\n")
+        (self.module_dir / "Makefile").write_text("all:\n" "\t@true\n")
         rtl = self.module_dir / "de" / "rtl"
         rtl.mkdir(parents=True)
         (rtl / "demo.sv").write_text("module demo; endmodule\n")
@@ -217,7 +217,7 @@ class SocBuildMcpTest(unittest.TestCase):
         project_root = self.module_dir / "project"
         relative_module = project_root / "chip" / "top"
         relative_module.mkdir(parents=True)
-        (relative_module / "Makefile").write_text("all:\n\t@true\n")
+        (relative_module / "Makefile").write_text("all:\n" "\t@true\n")
         rtl = relative_module / "de" / "rtl"
         rtl.mkdir(parents=True)
         (rtl / "top.sv").write_text("module top; endmodule\n")

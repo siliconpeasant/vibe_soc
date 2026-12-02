@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,8 +13,51 @@ MODULE = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
 SPEC.loader.exec_module(MODULE)
 
+REMOVED_SKILLS = ("crg-gen", "vibe-soc-loop", "soc-pipeline")
+
 
 class ScaffoldTest(unittest.TestCase):
+    def test_installed_framework_can_scaffold_another_project(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(MODULE.init_project("first_soc", tmp), 0)
+            first = Path(tmp) / "first_soc"
+            self.assert_agent_framework(first)
+            manifest_path = first / ".agents/mcp-servers.json"
+            manifest = json.loads(manifest_path.read_text())
+            manifest["servers"].append({
+                "name": "crg-gen",
+                "script": ".agents/skills/crg-gen/mcp_server.py",
+            })
+            manifest_path.write_text(json.dumps(manifest))
+
+            installed = first / ".agents/skills/soc-build/scripts/soc_project_init.py"
+            spec = importlib.util.spec_from_file_location("installed_soc_project_init", installed)
+            installed_module = importlib.util.module_from_spec(spec)
+            assert spec.loader is not None
+            spec.loader.exec_module(installed_module)
+            self.assertEqual(installed_module.init_project("second_soc", tmp), 0)
+
+            self.assert_agent_framework(Path(tmp) / "second_soc")
+
+    def assert_agent_framework(self, root: Path) -> None:
+        agents = root / ".agents"
+        skills = {path.parent.name for path in (agents / "skills").glob("*/SKILL.md")}
+        self.assertEqual(skills, set(MODULE.FRAMEWORK_SKILLS))
+        self.assertTrue((root / "AGENTS.md").is_file())
+        self.assertTrue((root / "scripts/sync_mcp_runtime.py").is_file())
+        makefile = (root / "Makefile").read_text()
+        self.assertIn("agent-setup:", makefile)
+        manifest = json.loads((agents / "mcp-servers.json").read_text())
+        server_names = {server["name"] for server in manifest["servers"]}
+        self.assertIn("crg-design-gen", server_names)
+        for skill in REMOVED_SKILLS:
+            self.assertFalse((agents / "skills" / skill).exists())
+            self.assertNotIn(skill, server_names)
+            self.assertNotIn(skill, makefile)
+        for server in manifest["servers"]:
+            if "script" in server:
+                self.assertTrue((root / server["script"]).is_file(), server)
+
     def test_canonical_project_contract(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(MODULE.init_project("demo_soc", tmp, "demo_top"), 0)

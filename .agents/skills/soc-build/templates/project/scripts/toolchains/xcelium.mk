@@ -1,4 +1,4 @@
-# Xcelium multi-step flow, adapted from xuanwu9000 defs.xcelium.mk.
+# Xcelium multi-step flow.
 XRUN_EXE    ?= xrun
 SIMVISION_EXE ?= simvision
 VERDI_EXE   ?= verdi

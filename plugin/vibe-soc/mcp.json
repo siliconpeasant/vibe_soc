@@ -1,0 +1,101 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "soc-build": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/run_mcp_python.sh",
+        "${PLUGIN_ROOT}/skills/soc-build/mcp_server.py"
+      ]
+    },
+    "soc-integrate": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/run_mcp_python.sh",
+        "${PLUGIN_ROOT}/skills/soc-integrate/mcp_server.py"
+      ]
+    },
+    "yml2reg": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/run_mcp_python.sh",
+        "${PLUGIN_ROOT}/skills/yml2reg/mcp_server.py"
+      ]
+    },
+    "xml2yml": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/run_mcp_python.sh",
+        "${PLUGIN_ROOT}/skills/xml2yml/mcp_server.py"
+      ]
+    },
+    "lib-db-gen": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/run_mcp_python.sh",
+        "${PLUGIN_ROOT}/skills/lib-db-gen/mcp_server.py"
+      ]
+    },
+    "dft-gen": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/run_mcp_python.sh",
+        "${PLUGIN_ROOT}/skills/dft-gen/mcp_server.py"
+      ]
+    },
+    "gen-asic-memmap": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/run_mcp_python.sh",
+        "${PLUGIN_ROOT}/skills/gen-asic-memmap/mcp_server.py"
+      ]
+    },
+    "gen-memwrap": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/run_mcp_python.sh",
+        "${PLUGIN_ROOT}/skills/gen-memwrap/mcp_server.py"
+      ]
+    },
+    "excel-yml-gen": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/run_mcp_python.sh",
+        "${PLUGIN_ROOT}/skills/excel-yml-gen/mcp_server.py"
+      ]
+    },
+    "crg-design-gen": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/run_mcp_python.sh",
+        "${PLUGIN_ROOT}/skills/crg-design-gen/mcp_server.py"
+      ]
+    },
+    "soc-openroad": {
+      "type": "stdio",
+      "command": "sh",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/run_mcp_python.sh",
+        "${PLUGIN_ROOT}/skills/soc-openroad/mcp_server.py"
+      ]
+    },
+    "wavedrom-gen": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/skills/wavedrom-gen/scripts/mcp-server.mjs",
+        "--stdio"
+      ]
+    }
+  }
+}

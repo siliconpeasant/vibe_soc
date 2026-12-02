@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vibe-soc",
+  "version": "0.1.0",
+  "description": "Scaffold SoC projects, generate design collateral, and run verification and handoff workflows with local tools.",
+  "author": {
+    "name": "siliconpeasant",
+    "url": "https://github.com/siliconpeasant"
+  },
+  "repository": "https://github.com/siliconpeasant/vibe_soc",
+  "license": "MIT",
+  "keywords": [
+    "soc",
+    "rtl",
+    "verification",
+    "eda"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "interface": {
+        "displayName": "Vibe SoC",
+        "shortDescription": "SoC design workflows",
+        "longDescription": "Vibe SoC bundles 12 skills for project setup, RTL integration, register and memory-map generation, clock/reset design, WaveDrom diagrams, verification, synthesis, and physical design handoff. Local MCP tools can scaffold a new project directly from the plugin. EDA execution requires a configured local toolchain and any applicable licenses. Vibe SoC (vibe-soc) is an open-source plugin in siliconpeasant/vibe_soc. The private GitHub repository siliconpeasant/agentic-soc is a separate project. This plugin does not use, include, or distribute its contents.",
+        "developerName": "siliconpeasant",
+        "category": "Developer Tools",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/composer-icon.png",
+        "composerIconDark": "./assets/composer-icon-dark.png",
+        "defaultPrompt": [
+          "Scaffold a new SoC project with the Vibe SoC agent framework.",
+          "Turn these clock and reset requirements into reviewable design tables."
+        ]
+      }
+    }
+  }
+}

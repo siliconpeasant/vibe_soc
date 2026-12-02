@@ -53,7 +53,7 @@ agent-sync:
 	@$(PYTHON_RUN) $(PROJECT_ROOT)/scripts/sync_mcp_configs.py --write
 	@$(PYTHON_RUN) $(PROJECT_ROOT)/scripts/sync_mcp_runtime.py --write
 	@$(PYTHON_RUN) $(PROJECT_ROOT)/scripts/sync_grok_mcp_config.py --write
-	@mkdir -p $(PROJECT_ROOT)/tmp/worktrees
+	@mkdir -p $(PROJECT_ROOT)/tmp/worktrees $(PROJECT_ROOT)/.claude
 	@test -L $(PROJECT_ROOT)/.claude/agents || ln -sfn ../.agents/agents $(PROJECT_ROOT)/.claude/agents
 	@test -L $(PROJECT_ROOT)/.claude/skills || ln -sfn ../.agents/skills $(PROJECT_ROOT)/.claude/skills
 	@echo "[AGENT] synced profiles, MCP configs, Claude symlinks, tmp/worktrees"

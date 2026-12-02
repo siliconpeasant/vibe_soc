@@ -1,0 +1,13 @@
+{
+  "name": "vibe-soc-local",
+  "owner": {
+    "name": "siliconpeasant"
+  },
+  "plugins": [
+    {
+      "name": "vibe-soc",
+      "source": "./plugin/vibe-soc",
+      "description": "Scaffold SoC projects, generate design collateral, and run verification and handoff workflows with local tools."
+    }
+  ]
+}

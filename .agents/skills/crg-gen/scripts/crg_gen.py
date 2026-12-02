@@ -3,6 +3,7 @@
 import sys
 import os
 import re
+import subprocess
 import pandas as pd
 import numpy as np
 from datetime import datetime
@@ -225,12 +226,25 @@ def main():
         #os.system(up_crg_top)
         script_dir = os.path.dirname(os.path.abspath(__file__))
         soc_build_py = os.path.join(script_dir, "soc_build.py")
-        gen_rtl = "python3 "+soc_build_py+" gen "+gen_filepath+top_corpus[top_info_index["design_name"]][1]+"_top.csv"
-        print(gen_rtl)
-        os.system(gen_rtl)
+        top_csv = gen_filepath + top_corpus[top_info_index["design_name"]][1] + "_top.csv"
+        subprocess.run([sys.executable, soc_build_py, "gen", top_csv], check=True)
         print("## "+top_corpus[top_info_index["design_name"]][1]+" generate successful ##")
 
 # clk_sdc_gen{{{
+
+def clock_period_ns(note, clock_name):
+    """Read a primary clock's MHz value, allowing descriptive workbook notes."""
+    frequencies = re.findall(r"(?<![\w.])([+-]?\d+(?:\.\d+)?)\s*MHz\b", str(note), re.IGNORECASE)
+    if len(frequencies) > 1:
+        raise ValueError(f"Clock {clock_name!r} has more than one frequency in {note!r}")
+    try:
+        frequency = float(frequencies[0] if frequencies else note)
+    except (TypeError, ValueError):
+        frequency = math.nan
+    if not math.isfinite(frequency) or frequency <= 0:
+        raise ValueError(f"Clock {clock_name!r} needs a positive frequency in MHz, got {note!r}")
+    return 1000 / frequency
+
 
 def set_clk_info(clk_info_index, top_info_index, print_line, top_corpus, clk_name):
 
@@ -424,12 +438,12 @@ def clk_sdc_gen(rst_info_index, clk_info_index, top_info_index, top_corpus, clk_
     for clk_info in clk_corpus :
         if "source" in str(clk_info[clk_info_index["clock_source"]]) and pd.isna(clk_info[clk_info_index["div"]]) == True and pd.isna(clk_info[clk_info_index["sel"]]) == True and pd.isna(clk_info[clk_info_index["icg"]]) == True and (str(clk_info[clk_info_index["attr"]]) == "input" or str(clk_info[clk_info_index["attr"]]) == "internal"):
             clock_source = clk_info[clk_info_index["clock_source"]].strip("source ")
-            clock_freq = (1 / float(clk_info[clk_info_index["note"]].strip("MHz"))) * 1000
+            clock_freq = clock_period_ns(clk_info[clk_info_index["note"]], clk_info[clk_info_index["name"]])
             #print(clock_freq)
             clock_freq_half = clock_freq / 2
             #print_line.append("create_clock -name "+clk_info[clk_info_index["name"]]+" -period "+str(format(clock_freq, ".4f"))+" -waveform {0.000 "+str(format(clock_freq_half, ".4f"))+"} ["+clock_source+"] -add")
             print_line.append("# ----------------------------------------------------------------------")
-            print_line.append("# create clock for "+clk_info[clk_info_index["name"]]+" frequency: "+clk_info[clk_info_index["note"]])
+            print_line.append("# create clock for "+clk_info[clk_info_index["name"]]+" frequency: "+str(clk_info[clk_info_index["note"]]))
             print_line.append("create_clock -name "+clk_info[clk_info_index["name"]]+" -period "+str(int(clock_freq*10000)/10000)+" -waveform {0.000 "+str(int(clock_freq_half*10000)/10000)+"} ["+clock_source+"] -add")
             all_clock.append(clk_info[clk_info_index["name"]])
             set_clk_info(clk_info_index, top_info_index, print_line, top_corpus, clk_info[clk_info_index["name"]])
@@ -437,7 +451,7 @@ def clk_sdc_gen(rst_info_index, clk_info_index, top_info_index, top_corpus, clk_
     if sdc_empty == False :
         for sdc_info in sdc_corpus :
             if sdc_info[1] == "P" :
-                clock_freq = (1 / float(sdc_info[6].strip("MHz"))) * 1000
+                clock_freq = clock_period_ns(sdc_info[6], sdc_info[0])
                 #print(clock_freq)
                 clock_freq_half = clock_freq / 2
                 #print_line.append("create_clock -name "+clk_info[clk_info_index["name"]]+" -period "+str(format(clock_freq, ".4f"))+" -waveform {0.000 "+str(format(clock_freq_half, ".4f"))+"} ["+clock_source+"] -add")
@@ -1405,9 +1419,7 @@ def crg_gen_yml(rst_info_index, gen_filepath, top_corpus, rst_corpus, rst_ser, c
     yml2reg_py = os.path.join(script_dir, "yml2reg", "yml2reg.py")
     yml_file = os.path.abspath(gen_filepath+top_corpus[top_info_index["design_name"]][1].upper()+".yml")
     protocol = top_corpus[top_info_index["protocol"]][1]
-    gen_regfile = "cd "+gen_filepath+" && python3 "+yml2reg_py+" "+yml_file+" "+protocol
-    print(gen_regfile)
-    os.system(gen_regfile)
+    subprocess.run([sys.executable, yml2reg_py, yml_file, protocol], cwd=gen_filepath, check=True)
 #}}}
 
 def crg_gen_note(top_corpus, rst_corpus, rst_ser, clk_corpus, clk_ser, reg_corpus, reg_ser, reg_empty): #{{{

@@ -5,14 +5,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[4]
-LAUNCHER = ROOT / 'scripts' / 'mcp_python.sh'
-SERVER = ROOT / '.agents' / 'skills' / 'soc-integrate' / 'mcp_server.py'
+FRAMEWORK = Path(__file__).resolve().parents[3]
+LAUNCHER = FRAMEWORK / 'scripts' / 'run_mcp_python.sh'
+SERVER = FRAMEWORK / 'skills' / 'soc-integrate' / 'mcp_server.py'
 
 
 class MCPStdioTest(unittest.TestCase):
     def test_stdio_initialize_list_and_call(self):
-        probe = subprocess.run(['sh', str(LAUNCHER), '-c', 'import mcp'], cwd=ROOT,
+        probe = subprocess.run(['sh', str(LAUNCHER), '-c', 'import mcp'], cwd=FRAMEWORK,
                                capture_output=True, text=True, timeout=30)
         if probe.returncode:
             self.skipTest('mcp not importable in configured runtime: ' + probe.stderr)
@@ -162,7 +162,7 @@ async def main():
 asyncio.run(main())
 """
             result = subprocess.run(['sh', str(LAUNCHER), '-c', client, str(LAUNCHER),
-                                     str(SERVER), str(source), str(mapping), str(Path(__file__).parent / 'fixtures/ot_style')], cwd=ROOT, capture_output=True,
+                                     str(SERVER), str(source), str(mapping), str(Path(__file__).parent / 'fixtures/ot_style')], cwd=FRAMEWORK, capture_output=True,
                                     text=True, timeout=30)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             evidence = json.loads(result.stdout)

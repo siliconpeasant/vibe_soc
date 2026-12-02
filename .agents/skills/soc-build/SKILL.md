@@ -46,6 +46,11 @@ specialized flow configuration and collateral.
 
 Create structure with `soc_init`, `soc_add_chip`, or `soc_add_ip`. Do not create legacy root `rtl/`, `sim/`, `syn/`, or `constraints/` directories.
 
+`soc_init` installs the agent framework alongside the build template. Run
+`make agent-setup` in the generated project to install the MCP runtime and
+generate project-level client configuration. From a plugin session, pass an
+absolute `output_dir` for the new project's parent directory.
+
 ## Tools
 
 | Tool | Purpose |
