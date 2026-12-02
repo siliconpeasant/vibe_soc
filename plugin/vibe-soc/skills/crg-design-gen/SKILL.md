@@ -10,10 +10,9 @@ description: >
 
 Merged from `crg-req-to-design` + `cr-tree-diag-gen`.
 
-Turn a CRG **requirement table** into **clock/reset design tables**, a PLL/architecture report, and a crg-gen-ready workbook. After review, turn design tables into Draw.io / Excalidraw topology diagrams.
+Turn a CRG **requirement table** into **clock/reset design tables**, a PLL/architecture report, and a design workbook. After review, turn design tables into Draw.io / Excalidraw topology diagrams.
 
-After workbook approval, use `crg-gen` for RTL and SDC in the `vibe_soc`
-repository. That skill is available only in the repository.
+`crg-gen` has been removed from the `vibe_soc` repository.
 
 ## Pipeline
 
@@ -56,7 +55,7 @@ Register the bundled stdio server:
 }
 ```
 
-## Stage 1 — 需求 → 设计表 + crg-gen workbook
+## Stage 1 — 需求 → 设计表 + CRG 设计工作簿
 
 ```bash
 python3 crg-design-gen/scripts/design_main.py \
@@ -68,7 +67,7 @@ python3 crg-design-gen/scripts/design_main.py \
 
 | 文件 | 用途 |
 |------|------|
-| **`<design>_crg.xlsx`** | **主交付**，兼容 `vibe_soc` 仓库的 `crg-gen` 模板 |
+| **`<design>_crg.xlsx`** | **主交付**，沿用历史 `crg-gen` 工作簿格式 |
 | `clock_design.xlsx` | 树图用精简时钟表（从 clk_gen 抽出） |
 | `reset_design.xlsx` | 树图用精简复位表 |
 | `crg_report.txt` | PLL/架构说明 |
@@ -151,7 +150,7 @@ Table type is auto-detected: a `SOFT_DFLT` column means reset tree, otherwise cl
 
 | 入口 | 说明 |
 |------|------|
-| `scripts/design_main.py` | 需求 → crg-gen workbook + slim 设计表 |
+| `scripts/design_main.py` | 需求 → CRG 设计工作簿 + 精简设计表 |
 | `scripts/tree_main.py` | slim 设计表 → 图 |
 | `scripts/crg_config_writer.py` | 写 workbook 的库 |
 
@@ -165,10 +164,10 @@ python3 crg-design-gen/scripts/tree_main.py output/clock_design.xlsx
 python3 crg-design-gen/scripts/tree_main.py output/reset_design.xlsx
 ```
 
-## RTL and SDC handoff
+## Workbook review
 
-Edit and review `<design>_crg.xlsx` in place. To generate RTL and SDC, pass
-that workbook to the `vibe_soc` repository's own `crg-gen` skill.
+Edit and review `<design>_crg.xlsx` in place, including any register, RTL,
+or SDC notes in its handoff sheets.
 
 ## Capabilities
 
@@ -177,7 +176,7 @@ that workbook to the `vibe_soc` repository's own `crg-gen` skill.
 - Classify clocks vs resets from suffixes (`_clk`, `_rst_n`, …)
 - Recognize pad/xtal/osc sources from names or notes
 - Recommend a minimal PLL set via integer-divide matching, then emit clock/reset design tables
-- Write a crg-gen-compatible multi-sheet workbook
+- Write a multi-sheet workbook in the historical crg-gen-compatible format
 - Render clock/reset trees to Draw.io and Excalidraw with hierarchical layout, MUX nodes, and frequency notes
 
 ## Dependencies
@@ -231,4 +230,4 @@ pip install mcp
 4. Same pad names in different subsystems stay independent unless renamed/merged
 5. Isolated `test_mode` / `clk_gen_rst_n` inputs with no outgoing edges are hidden in diagrams
 6. Excalidraw has no arc jumpers; trapezoid MUXes render as rectangles
-7. Review design tables before treating diagrams as approved or handing the workbook to `crg-gen`
+7. Review design tables before approving diagrams or signing off on the workbook

@@ -19,7 +19,7 @@ The approved interface/design specification and existing repository style take p
 - Implement reset polarity and synchronous/asynchronous behavior exactly as specified; do not impose a global reset style that contradicts the approved design.
 - If the design is silent, follow S.DFF / S.CRG in `04_verilog_coding_style.md`.
 - Every state element must have intentional reset/initialization behavior documented in the design specification.
-- Generated clocks, clock muxes/gates, and reset synchronizers use reviewed library wrappers or the CRG generator, not ad-hoc logic.
+- Use reviewed library wrappers or approved CRG RTL for generated clocks and clock muxes/gates. Use reviewed library wrappers for reset synchronizers.
 
 ## Canonical layout
 

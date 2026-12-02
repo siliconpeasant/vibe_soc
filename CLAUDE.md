@@ -175,7 +175,6 @@ For RTL/verification/synthesis work, stage agents must call the registered MCP s
 | Excel mem → wrap + lib/lef | `gen-memwrap` | `gen_memwrap` |
 | Excel regfile RTL | `excel-yml-gen` | `excel_yml_gen` |
 | CRG requirement → design tables | `crg-req-to-design` | `crg_req_to_design` |
-| CRG Excel → RTL / SDC | `crg-gen` | `crg_gen` |
 | clock/reset diagrams | `cr-tree-diag-gen` | `cr_tree_diag_gen*` |
 | NoC / interconnect (NL or YAML → spec + skeleton + FlexNoC handoff + RTL/UVM export) | `noc-gen` | `noc_from_nl`, `noc_nl_to_spec`, `noc_gen`, `noc_export_rtl`, `noc_validate_spec`, `noc_status` |
 
@@ -210,7 +209,7 @@ Do not commit `scripts/local.mk`, `scripts/local.sh`, `scripts/local.csh`, simul
 
 ## Where to look for more detail
 
-- `README.md` covers full workflow, module layout, OpenROAD handoff, register/CRG generation, and coverage details.
+- `README.md` covers the workflow, module layout, OpenROAD handoff, register generation, CRG design tables and diagrams, and coverage.
 - `Makefile` is the unified top-level entry.
 - `scripts/common.mk`, `scripts/config.mk`, `scripts/toolchains/*.mk` define the build rules.
 - `chip/top/README.md` explains the OpenTitan vendor-island setup.

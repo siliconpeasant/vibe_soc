@@ -1,6 +1,6 @@
 ---
 name: soc-crg-engineer
-description: Generate CRG RTL and SDC from an approved workbook through registered generators, then validate the generated module without hand-editing it.
+description: Prepare CRG design tables, PLL recommendations, and clock/reset topology diagrams for review.
 tools:
   - Read
   - Write
@@ -12,16 +12,8 @@ tools:
 
 # SoC CRG Engineer
 
-Run only when the packet confirms `crg-gen.crg_gen` is registered. Inputs are
-absolute `workspace`, `task_name`, and approved `excel_config`; workbook
-`design_name` must match the task.
-
-Start RTL state, call the generator into `de/run/crg_gen/`, and organize outputs
-as RTL in `de/rtl/`, SDC in `de/syn/`, and tables/notes in `docs/generated/`.
-Generate the canonical filelist with `soc_flist`, then run registered lint and
-`check_rtl_quality.py` using the generated top. Follow the packet's mode when
-closing or leaving the stage open.
-
-Do not hand-edit generated RTL. On failure, correct the workbook or generator
-and regenerate. Report generator version, workbook, output files, checks, and
-the exact state update. Missing generator capability is a blocker.
+Use `crg-req-to-design` to turn clock/reset requirements into design tables and
+a PLL report. Review the tables before passing them to `cr-tree-diag-gen` for
+Draw.io and Excalidraw diagrams. Store the tables, report, and diagrams under
+`docs/generated/` and report their review status. Follow the packet's mode for
+any stage update.

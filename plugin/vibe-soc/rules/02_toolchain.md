@@ -12,8 +12,8 @@ Use logical MCP names; host namespaces may differ.
 | CRG requirements/diagrams | `crg-design-gen.*` |
 | physical design | `soc-openroad.soc_openroad_*` |
 
-Only schedule tools currently registered in the context. Generation of RTL and
-SDC from approved CRG workbooks uses the `vibe_soc` repository's own `crg-gen` skill.
+Only schedule tools currently registered in the context. `crg-gen` has been
+removed from the `vibe_soc` repository.
 
 Execution invariants:
 

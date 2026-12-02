@@ -13,7 +13,7 @@ MODULE = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
 SPEC.loader.exec_module(MODULE)
 
-REMOVED_SKILLS = ("crg-gen", "vibe-soc-loop", "soc-pipeline")
+EXCLUDED_SKILLS = ("crg-gen", "vibe-soc-loop", "soc-pipeline")
 
 
 class ScaffoldTest(unittest.TestCase):
@@ -22,6 +22,9 @@ class ScaffoldTest(unittest.TestCase):
             self.assertEqual(MODULE.init_project("first_soc", tmp), 0)
             first = Path(tmp) / "first_soc"
             self.assert_agent_framework(first)
+            legacy_skill = first / ".agents/skills/crg-gen"
+            legacy_skill.mkdir()
+            (legacy_skill / "SKILL.md").write_text("# Legacy CRG skill\n", encoding="utf-8")
             manifest_path = first / ".agents/mcp-servers.json"
             manifest = json.loads(manifest_path.read_text())
             manifest["servers"].append({
@@ -50,7 +53,7 @@ class ScaffoldTest(unittest.TestCase):
         manifest = json.loads((agents / "mcp-servers.json").read_text())
         server_names = {server["name"] for server in manifest["servers"]}
         self.assertIn("crg-design-gen", server_names)
-        for skill in REMOVED_SKILLS:
+        for skill in EXCLUDED_SKILLS:
             self.assertFalse((agents / "skills" / skill).exists())
             self.assertNotIn(skill, server_names)
             self.assertNotIn(skill, makefile)

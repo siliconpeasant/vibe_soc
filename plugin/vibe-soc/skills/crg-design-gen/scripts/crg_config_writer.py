@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Write crg-gen-compatible Excel workbooks from design-stage clock/reset rows.
 
-Primary output matches crg-gen template sheets so the file can be edited and
-fed straight to crg-gen (top_info / clk_gen / rst_gen / stubs).
+The primary workbook retains the historical sheet layout and column headers.
 """
 
 from __future__ import annotations
@@ -11,7 +10,7 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
-# Column headers must match crg-gen/references/crg_demo.xlsx (clk_gen / rst_gen).
+# Column headers for the historical crg-gen-compatible clk_gen and rst_gen sheets.
 CLK_GEN_COLUMNS: List[str] = [
     "NAME",
     "SEL",
@@ -138,7 +137,7 @@ def _has_mhz_note(note: str) -> bool:
 
 
 def enrich_clock_row_for_crg(row: Dict[str, Any]) -> Dict[str, Any]:
-    """Map design-stage clock row → full clk_gen row (crg-gen columns)."""
+    """Expand a design-stage clock row into the full clk_gen sheet format."""
     out = {c: "" for c in CLK_GEN_COLUMNS}
     name = _blank(row, "NAME", "name")
     attr = _blank(row, "ATTR", "attr").lower()
@@ -242,7 +241,7 @@ def to_reset_design_row(crg_rst_row: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def ensure_clock_boilerplate(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Prepend common crg-gen rows if missing (test_mode, clk_gen_rst_n)."""
+    """Prepend the standard test_mode and clk_gen_rst_n rows if missing."""
     names = {_blank(r, "NAME").lower() for r in rows}
     head: List[Dict[str, Any]] = []
     if "test_mode" not in names:
@@ -280,7 +279,7 @@ def _top_info_rows(
     protocol: str = "apb",
     design_hier: str = "",
 ) -> List[List[Any]]:
-    """Rows for top_info sheet (first row becomes pandas header when crg-gen reads)."""
+    """Return top_info rows with column headers in the first row."""
     hier = design_hier or f"u_{design_name}_top"
     # Mirror crg_demo.xlsx layout (label | value | comment)
     return [
@@ -314,7 +313,7 @@ def write_crg_config_workbook(
     protocol: str = "apb",
     design_hier: str = "",
 ) -> Path:
-    """Write multi-sheet Excel consumable by crg-gen."""
+    """Write Excel in the historical crg-gen-compatible workbook format."""
     import pandas as pd
 
     out = Path(path)
@@ -384,7 +383,7 @@ def write_all_design_outputs(
     protocol: str = "apb",
     design_hier: str = "",
 ) -> Dict[str, Path]:
-    """Write crg-gen workbook + slim design tables + report."""
+    """Write the design workbook, slim design tables, and report."""
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -422,8 +421,9 @@ def write_all_design_outputs(
                 "",
                 "Next:",
                 f"  1) Review/edit {crg_path.name} (regs, user_code, SDC, hier).",
-                "  2) Generate RTL and SDC with crg-gen, available only in the vibe_soc repository.",
-                "  3) Or draw trees from clock_design.xlsx / reset_design.xlsx",
+                "  2) Draw trees from the reviewed clock_design.xlsx and reset_design.xlsx.",
+                "",
+                "crg-gen has been removed from the vibe_soc repository.",
                 "",
             ]
         ),
