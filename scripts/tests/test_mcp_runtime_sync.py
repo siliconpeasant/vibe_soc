@@ -33,6 +33,7 @@ class McpRuntimeSyncTest(unittest.TestCase):
         manifest = json.loads((ROOT / ".agents/mcp-servers.json").read_text(encoding="utf-8"))
         names = [server["name"] for server in manifest["servers"]]
         self.assertEqual(len(names), len(set(names)))
+        self.assertNotIn("crg-gen", names)
         required_names = {
             "soc-build",
             "yml2reg",
@@ -42,7 +43,8 @@ class McpRuntimeSyncTest(unittest.TestCase):
             "gen-asic-memmap",
             "gen-memwrap",
             "excel-yml-gen",
-            "crg-gen",
+            "crg-req-to-design",
+            "cr-tree-diag-gen",
             "soc-openroad",
             "wavedrom-gen",
             "openroad-mcp",

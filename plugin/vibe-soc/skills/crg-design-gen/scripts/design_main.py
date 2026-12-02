@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-CLI: CRG requirement table → crg-gen-ready workbook (+ tree views + report).
+CLI: CRG requirement table → design workbook, tree views, and report.
 
 Usage:
     python design_main.py <req_table.xlsx> [output_dir]
 
 Outputs (under output_dir):
-    - <design>_crg.xlsx     PRIMARY workbook compatible with vibe_soc's crg-gen
+    - <design>_crg.xlsx     primary workbook in the historical crg-gen-compatible format
     - clock_design.xlsx     slim view for tree diagrams
     - reset_design.xlsx
     - crg_report.txt
@@ -51,7 +51,7 @@ def main():
     reset_gen = ResetTreeGenerator(signals["resets"])
     reset_rows = reset_gen.generate()
 
-    print("[4/4] Writing crg-gen workbook + companion files...")
+    print("[4/4] Writing the design workbook and companion files...")
     stem = Path(input_path).stem
     design_name = re.sub(r"[^\w]+", "_", stem).strip("_") or "demo_crg"
     design_name = re.sub(r"_(req|table)$", "", design_name, flags=re.I) or design_name
@@ -72,9 +72,9 @@ def main():
     report_parts.extend(
         [
             "",
-            "=== RTL and SDC handoff ===",
+            "=== Workbook review ===",
             f"Primary workbook: {design_name}_crg.xlsx",
-            "After workbook review, generate RTL and SDC with crg-gen in the vibe_soc repository.",
+            "crg-gen has been removed from the vibe_soc repository.",
         ]
     )
 
@@ -88,7 +88,7 @@ def main():
 
     print(f"\n{'='*50}")
     print("Done! Generated files:")
-    print(f"  PRIMARY (crg-gen): {paths['crg_config']}")
+    print(f"  Primary workbook:  {paths['crg_config']}")
     print(f"  Clock design:      {paths['clock_design']}")
     print(f"  Reset design:      {paths['reset_design']}")
     print(f"  Report:            {paths['report']}")
@@ -98,9 +98,8 @@ def main():
         print(f"  - {pll['name']}: {pll['freq_mhz']}MHz")
     print(f"{'='*50}")
     print("\nNext:")
-    print(f"  1) Edit {paths['crg_config']}")
-    print("  2) After review, use crg-gen from the vibe_soc repository to generate RTL and SDC")
-    print(f"  3) Optional trees: python3 crg-design-gen/scripts/tree_main.py {paths['clock_design']}")
+    print(f"  1) Edit and review {paths['crg_config']}")
+    print(f"  2) Optional clock tree: python3 crg-design-gen/scripts/tree_main.py {paths['clock_design']}")
 
 
 if __name__ == "__main__":

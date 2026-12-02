@@ -343,7 +343,7 @@ Side lane 不是 pipeline stage，不关闭 `rtl` / `verif` / `syn` / `formal` /
 | CDC/RDC | `soc-cdc-engineer` | 默认 SpyGlass CDC；可选 VC Static CDC/RDC |
 | DFT | `soc-dft-engineer` + `dft-gen` | test_mode/scan 钩子、`de/dft/` SGDC/Tcl、可选 `soc_dft` |
 | 低功耗 | `soc-low-power-engineer` | UPF/CLP 意图与检查；本仓库无 `upf-gen` skill，走已有 `clp-upf` / `formal-upf` |
-| CRG | `soc-crg-engineer` | 需求表 → 设计表 → 拓扑图 → `crg-gen` RTL/SDC |
+| CRG | `soc-crg-engineer` | 需求表 → 设计表 → 拓扑图 |
 | PD handoff（post-syn） | `soc-pd-engineer` | OpenROAD config/SDC 与真实 ORFS reports/results |
 
 PD 不是 `pipeline_state.json` 的正式 stage；只有真实 ORFS 报告和结果可作为完成依据。
@@ -558,7 +558,6 @@ CRG（`soc-crg-engineer`）：
 
 - 需求表到设计表：使用 `crg-req-to-design` 生成 `clock_design.xlsx`、`reset_design.xlsx`、`crg_report.txt`。
 - 设计表到图：使用 `cr-tree-diag-gen` 生成 Draw.io/Excalidraw 拓扑图。
-- Excel 配置到 CRG RTL/SDC：使用已注册的 `crg-gen.crg_gen`（输出建议落到模块 `de/run/crg_gen/` 再整理进 `de/rtl` / `de/syn`）。
 
 ## 仓库卫生
 

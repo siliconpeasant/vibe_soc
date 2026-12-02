@@ -246,7 +246,7 @@ class PllRecommender:
         icg_dflt: str = "",
         note: str = "",
     ) -> Dict:
-        # Core design fields; crg_config_writer expands to full crg-gen clk_gen columns.
+        # crg_config_writer expands these design fields into the full clk_gen sheet.
         return {
             "NAME": name,
             "SEL": "",

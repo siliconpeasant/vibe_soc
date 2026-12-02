@@ -6,7 +6,7 @@ Approved 2026-08-13. This split is project-wide and is not optional per module.
 
 | Owner | Owns | Must not own |
 |---|---|---|
-| **CRG** (`crg-gen`) | Clock sources, dividers, ICG, and **combinational** reset-source combine (`por` / `test_rst` / optional soft or extra sources) | Async-assert / **sync-release** flops or `rst_synchronizer` |
+| **CRG** | Clock sources, dividers, ICG, and **combinational** reset-source combine (`por` / `test_rst` / optional soft or extra sources) | Async-assert / **sync-release** flops or `rst_synchronizer` |
 | **IP integration** (`soc-integrate` chip/subsystem top) | One `rst_synchronizer` (`STAGES=2`) **per clock domain** on the **gated** domain clock | Reset-source trees, clock dividers, ICG |
 | **Leaf IP** | Consumes the **synced** domain reset as async-assert / sync-released `rst_*_n` | Reset synchronizers, CRG clock/reset trees |
 

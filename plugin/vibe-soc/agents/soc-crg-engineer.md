@@ -17,5 +17,4 @@ and PLL report. Review the design tables before using them for Draw.io or
 Excalidraw diagrams. Keep the workbook, report, and diagrams under
 `docs/generated/` and report their review status.
 
-After workbook approval, RTL and SDC generation uses the `vibe_soc`
-repository's own `crg-gen` skill.
+`crg-gen` has been removed from the `vibe_soc` repository.

@@ -18,7 +18,8 @@ FRAMEWORK_SKILLS = (
     "yml2reg", "xml2yml", "excel-yml-gen", "gen-asic-memmap", "gen-memwrap",
     "crg-design-gen", "dft-gen", "lib-db-gen", "wavedrom-gen",
 )
-REPO_ONLY_SKILLS = {"crg-gen", "vibe-soc-loop", "soc-pipeline"}
+# Older scaffold sources can still carry registrations for excluded skills.
+EXCLUDED_FRAMEWORK_SERVERS = {"crg-gen", "vibe-soc-loop", "soc-pipeline"}
 FRAMEWORK_FILES = ("loop_policy.json", "mcp-requirements.txt")
 PROJECT_AGENT_FILES = (
     "AGENTS.md",
@@ -111,7 +112,7 @@ def _install_agent_framework(root: Path) -> None:
         shutil.copy2(framework / name, agents / name)
     manifest = json.loads((framework / "mcp-servers.json").read_text(encoding="utf-8"))
     manifest["servers"] = [
-        server for server in manifest["servers"] if server["name"] not in REPO_ONLY_SKILLS
+        server for server in manifest["servers"] if server["name"] not in EXCLUDED_FRAMEWORK_SERVERS
     ]
     (agents / "mcp-servers.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     for skill in FRAMEWORK_SKILLS:
@@ -1395,7 +1396,7 @@ CLAUDE_MD = """# {project_name} SoC 项目规范
 
 ### CRG 设计与顶层集成
 
-- **`soc-crg-engineer`** 使用 `crg-design-gen` 生成设计表和拓扑图。Excel 评审通过后，可在 `vibe_soc` 仓库内使用其专用技能 `crg-gen` 生成 RTL 和 SDC。
+- **`soc-crg-engineer`** 使用 `crg-design-gen` 生成设计表和拓扑图。`crg-gen` 已从 `vibe_soc` 仓库移除。
 - **`soc-integrator`** — 顶层集成，把多个 rtl=done 的子模块拼成 top。**必须用 `soc_integrate` MCP 工具生成 top.v、`soc_flist` MCP 工具生成 filelist**，禁止手写
 
 ## 工具链

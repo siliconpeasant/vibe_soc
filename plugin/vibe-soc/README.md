@@ -13,7 +13,7 @@ Vibe SoC bundles 12 open-source skills for SoC development, from project setup a
 | 时钟复位和时序图 | `crg-design-gen`, `wavedrom-gen` |
 | 可测性和库 | `dft-gen`, `lib-db-gen` |
 
-`crg-design-gen` 将需求表转成设计 Excel 和 Draw.io / Excalidraw 时钟复位树。评审通过后，可在 `vibe_soc` 仓库内使用 `crg-gen` 从 Excel 生成 CRG RTL 和 SDC。`crg-gen`、`vibe-soc-loop` 和 `soc-pipeline` 是 `vibe_soc` 仓库专用技能，插件及其生成的项目均未包含。此版本未包含 `upf-gen`、`io-top-gen` 或 `noc-gen`。
+`crg-design-gen` 将需求表转成设计 Excel 和 Draw.io / Excalidraw 时钟复位树。`crg-gen` 已从 `vibe_soc` 仓库移除。`vibe-soc-loop` 和 `soc-pipeline` 是 `vibe_soc` 仓库专用技能，插件及其生成的项目均未包含。此版本未包含 `upf-gen`、`io-top-gen` 或 `noc-gen`。
 
 插件另有 `get-started` 入门技能。
 
