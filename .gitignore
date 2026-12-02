@@ -57,6 +57,7 @@ pd/openroad/**/config.local.mk
 
 # Lockfile-installed WaveDrom dependencies; prepared by make mcp-setup.
 /.agents/skills/wavedrom-gen/node_modules/
+/plugin/vibe-soc/skills/wavedrom-gen/node_modules/
 
 # Project-local OpenROAD-MCP runtime and disposable package cache.
 .openroad-mcp-venv/

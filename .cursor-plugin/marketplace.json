@@ -5,9 +5,9 @@
   },
   "plugins": [
     {
-      "name": "agentic-soc",
-      "source": "./plugin/agentic-soc",
-      "description": "Agentic SoC workflows for RTL planning, verification, and handoff."
+      "name": "vibe-soc",
+      "source": "./plugin/vibe-soc",
+      "description": "Scaffold SoC projects, generate design collateral, and run verification and handoff workflows with local tools."
     }
   ]
 }

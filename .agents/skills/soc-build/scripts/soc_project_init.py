@@ -12,6 +12,30 @@ from pathlib import Path
 
 
 PROJECT_TEMPLATE_DIR = Path(__file__).resolve().parents[1] / "templates" / "project"
+FRAMEWORK_SKILLS = (
+    "soc-build", "soc-integrate", "soc-openroad", "soc-pipeline", "vibe-soc-loop",
+    "yml2reg", "xml2yml", "excel-yml-gen", "gen-asic-memmap", "gen-memwrap",
+    "crg-design-gen", "crg-gen", "dft-gen", "lib-db-gen", "wavedrom-gen",
+)
+FRAMEWORK_FILES = ("loop_policy.json", "mcp-requirements.txt", "mcp-servers.json")
+PROJECT_AGENT_FILES = (
+    "AGENTS.md",
+    ".codex/hooks/session-start.sh",
+    ".codex/hooks/pre-tool-use.sh",
+    ".codex/hooks/pre_tool_use_policy.py",
+    "scripts/sync_agent_profiles.py",
+    "scripts/sync_grok_mcp_config.py",
+    "scripts/sync_loop_contracts.py",
+    "scripts/sync_loop_state_entrypoints.py",
+    "scripts/sync_mcp_configs.py",
+    "scripts/sync_mcp_runtime.py",
+    "scripts/prepare_task_branch.sh",
+    "scripts/prepare_task_worktree.sh",
+    "scripts/cleanup_task_worktree.sh",
+)
+IGNORE_RUNTIME_FILES = shutil.ignore_patterns(
+    "__pycache__", "*.pyc", ".pytest_cache", "node_modules", ".git", ".venv",
+)
 CHIP_SUBMODULES = ("core", "bus", "periph", "interconnect", "top", "lib")
 MODULE_DIRECTORIES = (
     "docs",
@@ -62,6 +86,34 @@ def _install_project_templates(root: Path, project_name: str) -> None:
             rendered = content.replace("vibe_soc", project_name)
             if rendered != content:
                 path.write_text(rendered, encoding="utf-8")
+
+
+def _framework_sources() -> tuple[Path, Path]:
+    """Find the published framework in a checkout, plugin, or initialized project."""
+    framework = Path(__file__).resolve().parents[3]
+    if framework.name == ".agents":
+        installed_project = framework.parent
+        bundled = installed_project / "plugin" / "vibe-soc"
+        if not (bundled / "plugin.json").is_file():
+            return framework, installed_project
+        framework = bundled
+    return framework, framework / "project"
+
+
+def _install_agent_framework(root: Path) -> None:
+    framework, project = _framework_sources()
+    agents = root / ".agents"
+    for directory in ("agents", "rules", "scripts"):
+        shutil.copytree(framework / directory, agents / directory, ignore=IGNORE_RUNTIME_FILES)
+    for name in FRAMEWORK_FILES:
+        shutil.copy2(framework / name, agents / name)
+    for skill in FRAMEWORK_SKILLS:
+        relative = Path("skills") / skill
+        shutil.copytree(framework / relative, agents / relative, ignore=IGNORE_RUNTIME_FILES)
+    for relative in PROJECT_AGENT_FILES:
+        target = root / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(project / relative, target)
 
 # =============================================================================
 # 模板内容
@@ -166,14 +218,21 @@ README_MD = """# {project_name} SoC 前端开发项目
 source scripts/setup.sh
 ```
 
-### 2. IP 独立仿真
+### 2. Agent 框架
+
+运行 `make agent-setup` 安装 MCP 运行时并生成客户端配置。以 `.agents/`
+为准维护技能、角色和规则。用 `python3 .agents/scripts/loop_context.py . --format text`
+选择 dev、merge 或 signoff 流程。Git 任务工作树可用
+`scripts/prepare_task_worktree.sh` 创建。
+
+### 3. IP 独立仿真
 ```bash
 cd ip/digital/template_ip
 make comp    # 编译 IP 级 testbench
 make sim     # 运行 IP 级仿真
 ```
 
-### 3. Chip 级仿真
+### 4. Chip 级仿真
 ```bash
 cd chip/core && make comp && make sim
 cd chip/top  && make comp && make sim
@@ -1493,6 +1552,7 @@ def init_project(project_name, output_path, top_module=None):
     # Install the current shared build system after legacy embedded templates so
     # the versioned project template is authoritative.
     _install_project_templates(root, project_name)
+    _install_agent_framework(root)
 
     # Create chip sub-module files (Makefile, README, TB, filelist.mk)
     for sub in CHIP_SUBMODULES:
@@ -1524,6 +1584,7 @@ def init_project(project_name, output_path, top_module=None):
     print(f"[OK] SoC project '{project_name}' initialized at: {root.absolute()}")
     print(f"[INFO] Top module default: {top_module}")
     print(f"[INFO] IP template created: ip/digital/template_ip (support standalone simulation)")
+    print("[INFO] Agent framework installed. Run 'make agent-setup' from the project root.")
     return 0
 
 

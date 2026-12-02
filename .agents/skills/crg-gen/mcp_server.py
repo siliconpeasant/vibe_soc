@@ -67,13 +67,21 @@ def crg_gen(excel_file: str, output_dir: str = ".") -> str:
     )
     target_dir.mkdir(parents=True, exist_ok=True)
 
-    return run_python(
+    rtl_output = run_python(
         SCRIPT_DIR / "crg_gen.py",
         str(excel_path),
         str(target_dir),
         cwd=str(target_dir),
         timeout=DEFAULT_TIMEOUT_SEC,
     )
+    sdc_output = run_python(
+        SCRIPT_DIR / "crg_gen.py",
+        str(excel_path),
+        "sdc_gen",
+        cwd=str(target_dir),
+        timeout=DEFAULT_TIMEOUT_SEC,
+    )
+    return "\n".join(filter(None, (rtl_output, sdc_output)))
 
 
 if __name__ == "__main__":

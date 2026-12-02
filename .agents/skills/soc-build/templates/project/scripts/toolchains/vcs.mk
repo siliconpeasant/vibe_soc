@@ -1,4 +1,4 @@
-# VCS/Verdi flow, adapted from xuanwu9000 defs.vcs.mk.
+# VCS/Verdi flow.
 VCS_EXE     ?= vcs
 VLOG_EXE    ?= vlogan
 VERDI_EXE   ?= verdi
@@ -72,7 +72,7 @@ COVERAGE_REPORT_CMD = env LD_LIBRARY_PATH=$(VCS_HOME)/amd64/lib \
                       VCS_DISABLE_POOL=1 DISABLE_GC_POOL=1 VCS_USE_MALLOC=1 MALLOC_CHECK_=0 \
                       $(VCS_HOME)/bin/urg -full64 -dir $(COV_DIR) -report $(COV_REPORT_DIR)
 
-# Source view and compiled KDB view correspond to xuanwu9000's verdi/vcs_verdi.
+# Open a source view or a compiled KDB view.
 VERDI_SRC_ARGS  = -top $(TOP_MODULE) -f $(FILELIST)
 VERDI_DB_ARGS   = $(if $(wildcard $(BUILD_DIR)/simv.daidir),-dbdir simv.daidir,$(VERDI_SRC_ARGS))
 VERDI_WAVE_FILE = $(if $(wildcard $(SIM_DIR)/waves.fsdb),waves.fsdb,$(if $(wildcard $(SIM_DIR)/wave.fsdb),wave.fsdb,))

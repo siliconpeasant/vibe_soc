@@ -75,7 +75,7 @@ ifdef FILELIST
   FLIST_SRCS = $(shell sed '/^\#/d;/^\/\//d;/^$$/d' $(FILELIST) 2>/dev/null | sed 's|\$$SOC|$(SOC)|g')
 endif
 
-# Tool-specific commands are isolated like xuanwu9000's defs.<tool>.mk files.
+# Tool-specific commands are isolated in separate Makefiles.
 TOOLCHAIN_MK := $(PROJECT_ROOT)/scripts/toolchains/$(SIMULATOR).mk
 ifeq ($(wildcard $(TOOLCHAIN_MK)),)
   $(error Missing toolchain configuration: $(TOOLCHAIN_MK))

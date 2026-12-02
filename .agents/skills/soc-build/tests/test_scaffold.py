@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -14,6 +15,34 @@ SPEC.loader.exec_module(MODULE)
 
 
 class ScaffoldTest(unittest.TestCase):
+    def test_installed_framework_can_scaffold_another_project(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(MODULE.init_project("first_soc", tmp), 0)
+            first = Path(tmp) / "first_soc"
+            installed = first / ".agents/skills/soc-build/scripts/soc_project_init.py"
+            spec = importlib.util.spec_from_file_location("installed_soc_project_init", installed)
+            installed_module = importlib.util.module_from_spec(spec)
+            assert spec.loader is not None
+            spec.loader.exec_module(installed_module)
+            self.assertEqual(installed_module.init_project("second_soc", tmp), 0)
+
+            root = Path(tmp) / "second_soc"
+            agents = root / ".agents"
+            skills = {path.parent.name for path in (agents / "skills").glob("*/SKILL.md")}
+            self.assertEqual(skills, set(MODULE.FRAMEWORK_SKILLS))
+            self.assertTrue((root / "AGENTS.md").is_file())
+            self.assertTrue((root / "scripts/sync_mcp_runtime.py").is_file())
+            self.assertIn("agent-setup:", (root / "Makefile").read_text())
+            manifest = json.loads((agents / "mcp-servers.json").read_text())
+            local_servers = {
+                server["name"]: root / server["script"]
+                for server in manifest["servers"] if "script" in server
+            }
+            self.assertIn("crg-design-gen", local_servers)
+            self.assertIn("crg-gen", local_servers)
+            for server in local_servers.values():
+                self.assertTrue(server.is_file(), server)
+
     def test_canonical_project_contract(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(MODULE.init_project("demo_soc", tmp, "demo_top"), 0)

@@ -15,6 +15,7 @@ crg-gen.crg_gen(excel_file=<path.xlsx>, output_dir=<out_dir>)
 
 ```bash
 python3 .agents/skills/crg-gen/scripts/crg_gen.py <crg_config.xlsx> <output_dir>/
+(cd <output_dir> && python3 <path_to_crg_gen.py> <absolute_crg_config.xlsx> sdc_gen)
 ```
 
 从 Excel 配置生成时钟复位模块和 SDC 约束。
@@ -27,7 +28,7 @@ python3 .agents/skills/crg-gen/scripts/crg_gen.py <crg_config.xlsx> <output_dir>
 - `<name>_crg_top.v` — CRG 顶层
 - `<name>_crg_top.csv` — 连接关系（自动调用 `soc_build.py`）
 - `<name>_crg.yml` / `<name>_crg_apb_regfile.v` — 寄存器（自动调用 `yml2reg.py`）
-- `.sdc` — 约束文件（若配置提供）
+- `<name>.sdc` — 约束文件
 
 **约定**：
 - 生成产物先落到模块 `de/run/crg_gen/`（或任务约定目录），再整理进 `de/rtl/` / `de/syn/`。
