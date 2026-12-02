@@ -3,8 +3,7 @@ name: crg-design-gen
 description: >
   CRG frontend design flow: requirement table → clock/reset design tables + PLL
   report, and/or reviewed design tables → Draw.io/Excalidraw topology diagrams.
-  Merges former crg-req-to-design and cr-tree-diag-gen. Does not generate CRG RTL
-  (use crg-gen after tables are approved).
+  Merges former crg-req-to-design and cr-tree-diag-gen.
 ---
 
 # CRG Design Generator (`crg-design-gen`)
@@ -13,7 +12,8 @@ Merged from `crg-req-to-design` + `cr-tree-diag-gen`.
 
 Turn a CRG **requirement table** into **clock/reset design tables**, a PLL/architecture report, and a crg-gen-ready workbook. After review, turn design tables into Draw.io / Excalidraw topology diagrams.
 
-This skill does **not** generate synthesizable CRG RTL.
+After workbook approval, use `crg-gen` for RTL and SDC in the `vibe_soc`
+repository. That skill is available only in the repository.
 
 ## Pipeline
 
@@ -22,7 +22,6 @@ This skill does **not** generate synthesizable CRG RTL.
   → crg_req_to_design          # stage 1：设计表 + PLL 报告 + crg workbook
   → [人工评审 design xlsx]
   → cr_tree_diag_gen           # stage 2：拓扑图
-  → [可选] crg-gen             # 另一 skill：RTL/SDC
 ```
 
 One-shot draft (**unreviewed**, exploration only):
@@ -69,7 +68,7 @@ python3 crg-design-gen/scripts/design_main.py \
 
 | 文件 | 用途 |
 |------|------|
-| **`<design>_crg.xlsx`** | **主交付**：与 `crg-gen` 模板同构，可直接改后跑 `crg-gen` |
+| **`<design>_crg.xlsx`** | **主交付**，兼容 `vibe_soc` 仓库的 `crg-gen` 模板 |
 | `clock_design.xlsx` | 树图用精简时钟表（从 clk_gen 抽出） |
 | `reset_design.xlsx` | 树图用精简复位表 |
 | `crg_report.txt` | PLL/架构说明 |
@@ -166,14 +165,10 @@ python3 crg-design-gen/scripts/tree_main.py output/clock_design.xlsx
 python3 crg-design-gen/scripts/tree_main.py output/reset_design.xlsx
 ```
 
-## Boundary with `crg-gen`
+## RTL and SDC handoff
 
-| Skill | 产物 |
-|-------|------|
-| **crg-design-gen** | 可编辑的 crg Excel + 报告 + 可选图 |
-| **crg-gen** | 基于该 Excel 生成 CRG RTL + SDC（本仓库未收录） |
-
-Edit `<design>_crg.xlsx` in place, then run `crg-gen` on that file. Do not recopy tables.
+Edit and review `<design>_crg.xlsx` in place. To generate RTL and SDC, pass
+that workbook to the `vibe_soc` repository's own `crg-gen` skill.
 
 ## Capabilities
 

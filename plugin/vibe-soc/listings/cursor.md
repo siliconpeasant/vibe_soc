@@ -4,7 +4,7 @@
 
 **上架文案**
 
-Create a SoC project, generate design collateral, wire up RTL modules, and review verification evidence in Cursor. Vibe SoC provides 15 skills and local MCP servers. EDA execution requires a configured local toolchain.
+Create a SoC project, generate design collateral, wire up RTL modules, and review verification evidence in Cursor. Vibe SoC provides 12 skills and local MCP servers. EDA execution requires a configured local toolchain.
 
 This release excludes `upf-gen`, `io-top-gen`, and `noc-gen`.
 

@@ -10,12 +10,10 @@ Use logical MCP names; host namespaces may differ.
 | YAML/Excel registers; IP-XACT→YAML | `yml2reg`, `excel-yml-gen`, `xml2yml` |
 | memwrap / Liberty `.db` / DFT SGDC / WaveDrom | `gen-memwrap`, `lib-db-gen`, `dft-gen`, `wavedrom-gen` |
 | CRG requirements/diagrams | `crg-design-gen.*` |
-| CRG Excel → RTL / SDC | `crg-gen.crg_gen` |
 | physical design | `soc-openroad.soc_openroad_*` |
 
-Only schedule tools currently registered in the context. In particular, do not
-substitute hand-written clock/reset trees when `crg-gen.crg_gen` applies, and do
-not invent an unregistered IO generator.
+Only schedule tools currently registered in the context. Generation of RTL and
+SDC from approved CRG workbooks uses the `vibe_soc` repository's own `crg-gen` skill.
 
 Execution invariants:
 

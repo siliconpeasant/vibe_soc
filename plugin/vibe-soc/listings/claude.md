@@ -4,7 +4,7 @@
 
 **上架文案**
 
-Scaffold a SoC project, generate register and clock/reset design collateral, integrate RTL, and prepare verification and handoff evidence. Vibe SoC includes 15 skills with local stdio MCP servers. Running EDA requires a local toolchain and any applicable licenses.
+Scaffold a SoC project, generate register and clock/reset design collateral, integrate RTL, and prepare verification and handoff evidence. Vibe SoC includes 12 skills with local stdio MCP servers. Running EDA requires a local toolchain and any applicable licenses.
 
 This release excludes `upf-gen`, `io-top-gen`, and `noc-gen`.
 

@@ -665,10 +665,8 @@ def build_context(
         compact_state_summary(state, workspace, issues=issues) if state else {"present": False}
     )
     visible_paths = paths[:100]
-    if not governed:
+    if not governed or (mode in {"merge", "signoff"} and len(affected) > 1):
         owner = "coordinator"
-    elif mode in {"merge", "signoff"} and len(affected) > 1:
-        owner = "soc-pipeline"
     elif affected_stage_list == ["doc"]:
         owner = "soc-doc-engineer"
     elif "rtl" in affected_stage_list:

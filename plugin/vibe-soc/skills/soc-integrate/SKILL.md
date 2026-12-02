@@ -517,10 +517,9 @@ name on top check/diff. It is not accepted on integrate/update/remove/extract-ma
 Consume sibling `soc-build.soc_flist` output as source/filelist input; this tool
 does not replace project dependency discovery. Address-map inputs and decoder/
 crossbar generation belong to `gen-asic-memmap`; register RTL and maps come from
-`yml2reg`; clock/reset modules from approved `crg-gen` workbooks. This skill only wires
-supplied modules. It does not generate reset synchronizers, reset-source logic,
-address decoders/crossbars, project dependency filelists or testbenches. Route those
-to `crg-gen`, `gen-asic-memmap`, `soc-build` and verification respectively. Existing
+`yml2reg`. Supply existing clock/reset RTL for integration. Use `crg-design-gen`
+for clock/reset design tables, `soc-build` for project dependency filelists, and
+the verification workflow for testbenches. Existing
 opt-in `.lint.f` is only a manifest of explicitly supplied inputs for the tool's
 scoped lint config; it does not discover or create a project filelist. DFT readiness and SGDC remain
 with `dft-gen` and the DFT owner per rule 14. These parser/refresh tools

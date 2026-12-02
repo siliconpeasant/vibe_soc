@@ -410,9 +410,9 @@ def write_all_design_outputs(
     readme.write_text(
         "\n".join(
             [
-                "CRG design-gen → crg-gen handoff",
+                "CRG design workbook handoff",
                 "================================",
-                f"Primary (edit then run crg-gen): {crg_path.name}",
+                f"Primary workbook: {crg_path.name}",
                 "  sheets: top_info, clk_gen, rst_gen, user_defined_reg,",
                 "          user_defined_intp, user_code, user_sdc",
                 "",
@@ -422,7 +422,7 @@ def write_all_design_outputs(
                 "",
                 "Next:",
                 f"  1) Review/edit {crg_path.name} (regs, user_code, SDC, hier).",
-                f"  2) python .../crg_gen.py {crg_path.name} <out_dir>/",
+                "  2) Generate RTL and SDC with crg-gen, available only in the vibe_soc repository.",
                 "  3) Or draw trees from clock_design.xlsx / reset_design.xlsx",
                 "",
             ]

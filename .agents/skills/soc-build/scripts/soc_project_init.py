@@ -8,16 +8,18 @@ import os
 import sys
 import shutil
 import argparse
+import json
 from pathlib import Path
 
 
 PROJECT_TEMPLATE_DIR = Path(__file__).resolve().parents[1] / "templates" / "project"
 FRAMEWORK_SKILLS = (
-    "soc-build", "soc-integrate", "soc-openroad", "soc-pipeline", "vibe-soc-loop",
+    "soc-build", "soc-integrate", "soc-openroad",
     "yml2reg", "xml2yml", "excel-yml-gen", "gen-asic-memmap", "gen-memwrap",
-    "crg-design-gen", "crg-gen", "dft-gen", "lib-db-gen", "wavedrom-gen",
+    "crg-design-gen", "dft-gen", "lib-db-gen", "wavedrom-gen",
 )
-FRAMEWORK_FILES = ("loop_policy.json", "mcp-requirements.txt", "mcp-servers.json")
+REPO_ONLY_SKILLS = {"crg-gen", "vibe-soc-loop", "soc-pipeline"}
+FRAMEWORK_FILES = ("loop_policy.json", "mcp-requirements.txt")
 PROJECT_AGENT_FILES = (
     "AGENTS.md",
     ".codex/hooks/session-start.sh",
@@ -107,6 +109,11 @@ def _install_agent_framework(root: Path) -> None:
         shutil.copytree(framework / directory, agents / directory, ignore=IGNORE_RUNTIME_FILES)
     for name in FRAMEWORK_FILES:
         shutil.copy2(framework / name, agents / name)
+    manifest = json.loads((framework / "mcp-servers.json").read_text(encoding="utf-8"))
+    manifest["servers"] = [
+        server for server in manifest["servers"] if server["name"] not in REPO_ONLY_SKILLS
+    ]
+    (agents / "mcp-servers.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     for skill in FRAMEWORK_SKILLS:
         relative = Path("skills") / skill
         shutil.copytree(framework / relative, agents / relative, ignore=IGNORE_RUNTIME_FILES)
@@ -1386,17 +1393,10 @@ CLAUDE_MD = """# {project_name} SoC 项目规范
 3. **阶段 3 — 验证**: `soc-verification-engineer` 编写自检 testbench，通过 `soc_sim` 执行真实仿真
 4. **阶段 4 — 综合**: `soc-synthesis-engineer` 通过 `soc_syn` 产出网表和综合日志；仅真实 STA 报告可证明时序
 
-### RTL 阶段特化 agent
+### CRG 设计与顶层集成
 
-阶段 2 (RTL) 根据子模块类型可选择特化 agent，产物必须落在 `de/rtl/` 和 `de/syn/`：
-
-- **`soc-crg-engineer`** — 子模块是 CRG (时钟复位生成)，从 Excel 配置 (top_info/clk_gen/rst_gen sheet) 驱动。**必须用 `crg_gen` MCP 工具**，禁止手写时钟分频/复位同步逻辑
+- **`soc-crg-engineer`** 使用 `crg-design-gen` 生成设计表和拓扑图。Excel 评审通过后，可在 `vibe_soc` 仓库内使用其专用技能 `crg-gen` 生成 RTL 和 SDC。
 - **`soc-integrator`** — 顶层集成，把多个 rtl=done 的子模块拼成 top。**必须用 `soc_integrate` MCP 工具生成 top.v、`soc_flist` MCP 工具生成 filelist**，禁止手写
-
-选择规则:
-- 普通组合/时序/状态机 → `soc-rtl-designer` (默认)
-- CRG 子模块 + Excel 配置 → `soc-crg-engineer`
-- 顶层集成 (已有多个子模块 rtl=done) → `soc-integrator`
 
 ## 工具链
 

@@ -28,6 +28,6 @@ reopen `rtl in_progress`, settle RTL under its owner, then rerun both consumers.
 
 Architecture is required before affected doc stages when a chip, subsystem,
 technology/process, or multi-module contract is not already approved. Generated
-tops use `soc-integrator`; generated CRG uses its registered generator. A
-missing required role or registered capability is a blocker, not permission to
-hand-write generated output.
+tops use `soc-integrator`. Integrate supplied CRG RTL against its reviewed
+clock/reset design. A missing required role or registered capability blocks
+the work that depends on it.

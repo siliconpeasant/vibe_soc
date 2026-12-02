@@ -29,7 +29,7 @@ mcp = FastMCP(
         "CRG 前端设计：需求表→时钟/复位设计表与 PLL 报告；"
         "设计表→Draw.io/Excalidraw 拓扑图。"
         "两阶段可分开调用；一键 pipeline 仅作草稿（设计表须人工评审）。"
-        "不生成 CRG RTL（请用 crg-gen）。"
+        "RTL 和 SDC 生成使用 vibe_soc 仓库专用的 crg-gen 技能。"
     ),
 )
 
@@ -90,10 +90,10 @@ def _generate_design(input_path: str, output_dir: Optional[str] = None) -> str:
     report_parts.extend(
         [
             "",
-            "=== Handoff to crg-gen ===",
+            "=== RTL and SDC handoff ===",
             f"Primary workbook: {design_name}_crg.xlsx",
-            "Edit top_info / user_defined_reg / user_code / user_sdc as needed,",
-            "then: crg-gen.crg_gen(excel_file=<that xlsx>, output_dir=...)",
+            "Review top_info / user_defined_reg / user_code / user_sdc and edit as needed.",
+            "Generate RTL and SDC with crg-gen, available only in the vibe_soc repository.",
         ]
     )
     report_text = "\n".join(report_parts)
@@ -134,7 +134,7 @@ def _generate_design(input_path: str, output_dir: Optional[str] = None) -> str:
             f"  - Report:                {paths['report']}",
             f"  - Handoff notes:         {paths['readme']}",
             "",
-            "Next: edit the PRIMARY xlsx, then run crg-gen on it.",
+            "Review the primary workbook before using the vibe_soc repository's crg-gen skill.",
         ]
     )
     return "\n".join(lines)
@@ -321,7 +321,7 @@ def crg_req_pipeline(
         "=== crg-design-gen pipeline ===",
         design_text,
         "",
-        "NOTE: Review clock_design.xlsx / reset_design.xlsx before RTL (crg-gen)",
+        "NOTE: Review clock_design.xlsx / reset_design.xlsx before generating RTL",
         "      or treating diagrams as approved.",
     ]
 

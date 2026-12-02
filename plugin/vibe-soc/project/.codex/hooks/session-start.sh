@@ -11,7 +11,7 @@ if [ -d "${repo_root}/chip" ] && [ -d "${repo_root}/ip" ]; then
     is_soc=1
 elif [ -f "${repo_root}/CLAUDE.md" ] && grep -qE "silicon-crew|SoC" "${repo_root}/CLAUDE.md" 2>/dev/null; then
     is_soc=1
-elif [ -d "${repo_root}/.agents/skills/soc-pipeline" ] && [ -d "${repo_root}/.agents/rules" ]; then
+elif [ -d "${repo_root}/.agents/skills/soc-build" ] && [ -d "${repo_root}/.agents/rules" ]; then
     is_soc=1
 fi
 [ "$is_soc" -eq 1 ] || exit 0
@@ -59,13 +59,13 @@ context = f"""# silicon-crew SoC workflow
 This cwd is a silicon-crew SoC project. For RTL creation or material refactoring:
 
 - Use the gated `doc -> rtl -> {{verif, syn}}` workflow and `pipeline_state.json`.
-- Use role agents when the host supports them; otherwise use the `soc-pipeline` Skill with a generic subagent.
+- Follow the project's AGENTS.md for task routing and use role agents when supported.
 - Stage agents must use registered MCP tools. Verification must call `soc-build.soc_sim`; no direct `make`, `iverilog`, `vvp`, or other EDA shell fallback.
 - Physical-design handoff uses `soc-openroad`; keep OpenROAD-flow-scripts/OpenROAD directories independent and store project-owned config under `pd/openroad/`.
 - Use only `docs/`, `de/rtl/`, `de/syn/`, `de/run/`, `dv/tb/`, and `dv/sim/` artifact roots.
 - A stage is done only when artifacts exist and every recorded check passes. Never fabricate simulation PASS or timing WNS/TNS.
 - Use `soc-reviewer` for post-stage, pre-commit, or validation-evidence audit; it reports findings only and does not update `pipeline_state.json`.
-- CRG RTL generation uses the registered `crg-gen.crg_gen` MCP tool from an approved Excel config; do not hand-write clock/reset trees when the generator applies.
+- Use `crg-design-gen` for CRG design tables and topology diagrams.
 
 Before acting on an RTL workflow, read the relevant full rules from `{rules}`. Pipeline dispatch requires `01_swarm_flow.md`, `02_toolchain.md`, and `05_pipeline_state.md`; review or commit-readiness work also requires `13_review_gate.md`; read coding style or exceptions only when applicable.
 """

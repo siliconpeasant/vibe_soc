@@ -1,7 +1,9 @@
 # Packaging notes
 
-- The skills under `plugin/vibe-soc/skills/` mirror the selected canonical
-  `.agents/skills/` trees. Keep the two copies of `soc-build` in sync.
+- The plugin bundles 12 SoC skills plus the optional `get-started` skill.
+  `crg-gen`, `vibe-soc-loop`, and `soc-pipeline` stay in the `vibe_soc`
+  repository and are outside both the plugin and the project scaffold.
+  Keep the two copies of `soc-build` in sync.
 - `crg-design-gen` comes from the public `soc_agent_skill` revision that
   introduced the combined frontend CRG design workflow (`7b9eb25`).
 - `wavedrom-gen` retains the standalone plugin's server, lockfile, examples

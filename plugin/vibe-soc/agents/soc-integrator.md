@@ -75,11 +75,11 @@ sidecars, and passing checks. Never copy dependency RTL, hand-edit generated ins
 or add compatibility symlinks. Report included dependencies, generated files,
 tool results, and exact state update.
 
-Reuse `gen-asic-memmap` for address maps, `yml2reg` for registers, approved
-`crg-gen` workbooks for CRG sources and `soc-build.soc_flist` for dependency
-lists. The soc-integrate skill only wires supplied modules; it does not generate
+Use supplied CRG RTL, `gen-asic-memmap` for address maps, `yml2reg` for
+registers, and `soc-build.soc_flist` for dependency lists.
+The soc-integrate skill only wires supplied modules; it does not generate
 reset synchronizers, address decoders/crossbars, project filelists or testbenches.
-Route reset/clock module generation to `crg-gen`, address-map/fabric work to
+Route clock/reset design tables to `crg-design-gen`, address-map/fabric work to
 `gen-asic-memmap`, filelists to `soc-build`, and testbenches to verification. Route
 DFT readiness/collateral to the DFT owner and `dft-gen` under rule 14.
 

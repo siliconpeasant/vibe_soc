@@ -6,7 +6,7 @@ Usage:
     python design_main.py <req_table.xlsx> [output_dir]
 
 Outputs (under output_dir):
-    - <design>_crg.xlsx     PRIMARY input for crg-gen (edit then generate RTL)
+    - <design>_crg.xlsx     PRIMARY workbook compatible with vibe_soc's crg-gen
     - clock_design.xlsx     slim view for tree diagrams
     - reset_design.xlsx
     - crg_report.txt
@@ -72,9 +72,9 @@ def main():
     report_parts.extend(
         [
             "",
-            "=== Handoff to crg-gen ===",
+            "=== RTL and SDC handoff ===",
             f"Primary workbook: {design_name}_crg.xlsx",
-            "Edit sheets as needed, then run crg-gen on that file.",
+            "After workbook review, generate RTL and SDC with crg-gen in the vibe_soc repository.",
         ]
     )
 
@@ -99,7 +99,7 @@ def main():
     print(f"{'='*50}")
     print("\nNext:")
     print(f"  1) Edit {paths['crg_config']}")
-    print(f"  2) After review, feed {paths['crg_config']} to crg-gen if available")
+    print("  2) After review, use crg-gen from the vibe_soc repository to generate RTL and SDC")
     print(f"  3) Optional trees: python3 crg-design-gen/scripts/tree_main.py {paths['clock_design']}")
 
 

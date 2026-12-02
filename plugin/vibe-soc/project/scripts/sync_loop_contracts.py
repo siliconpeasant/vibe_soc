@@ -25,14 +25,6 @@ REQUIRED = {
         "Need Human Confirmation",
         "Never state that the design is signed off",
     ),
-    ".agents/skills/vibe-soc-loop/SKILL.md": (
-        "fewest useful tool loops",
-        "compact state",
-        "one matching owner",
-        "preflight",
-        "same-failure retry limit",
-    ),
-    ".agents/skills/soc-pipeline/SKILL.md": ("`merge`", "`signoff`", "registered checks"),
     ".agents/skills/soc-openroad/SKILL.md": ("PD handoff summary", "work_local"),
     ".agents/skills/soc-openroad/mcp_server.py": (
         'DEFAULT_LOCAL_ORFS_DIR = ""',

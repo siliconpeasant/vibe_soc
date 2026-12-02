@@ -80,14 +80,6 @@
         "${CLAUDE_PLUGIN_ROOT}/skills/crg-design-gen/mcp_server.py"
       ]
     },
-    "crg-gen": {
-      "type": "stdio",
-      "command": "sh",
-      "args": [
-        "${CLAUDE_PLUGIN_ROOT}/scripts/run_mcp_python.sh",
-        "${CLAUDE_PLUGIN_ROOT}/skills/crg-gen/mcp_server.py"
-      ]
-    },
     "soc-openroad": {
       "type": "stdio",
       "command": "sh",

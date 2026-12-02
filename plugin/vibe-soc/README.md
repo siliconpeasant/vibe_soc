@@ -1,6 +1,6 @@
 # Vibe SoC
 
-Vibe SoC bundles 15 open-source skills for SoC development, from project setup and design collateral to RTL integration, verification, synthesis, and physical design handoff. Its local MCP tools include `soc_init`, which creates a new project with the agent framework and minimal chip/IP stubs. EDA runs on the machine hosting MCP and requires the applicable toolchain and licenses.
+Vibe SoC bundles 12 open-source skills for SoC development, from project setup and design collateral to RTL integration, verification, synthesis, and physical design handoff. Its local MCP tools include `soc_init`, which creates a new project with the agent framework and minimal chip/IP stubs. EDA runs on the machine hosting MCP and requires the applicable toolchain and licenses.
 
 插件标识为 `vibe-soc`，原标识为 `agentic-soc`。这是公开仓库 `siliconpeasant/vibe_soc` 中的开源插件。私有 GitHub 仓库 `siliconpeasant/agentic-soc` 是独立项目，本插件不使用、不包含、不发布该仓库的内容。插件采用 [MIT 许可证](LICENSE)。图标来源见 [素材说明](assets/SOURCE.md)。
 
@@ -8,12 +8,12 @@ Vibe SoC bundles 15 open-source skills for SoC development, from project setup a
 
 | 领域 | 技能 |
 | --- | --- |
-| 项目、集成和交付 | `soc-build`, `soc-integrate`, `soc-openroad`, `soc-pipeline`, `vibe-soc-loop` |
+| 项目、集成和交付 | `soc-build`, `soc-integrate`, `soc-openroad` |
 | 寄存器、地址和存储器 | `yml2reg`, `xml2yml`, `excel-yml-gen`, `gen-asic-memmap`, `gen-memwrap` |
-| 时钟复位和时序图 | `crg-design-gen`, `crg-gen`, `wavedrom-gen` |
+| 时钟复位和时序图 | `crg-design-gen`, `wavedrom-gen` |
 | 可测性和库 | `dft-gen`, `lib-db-gen` |
 
-`crg-design-gen` 将需求表转成设计 Excel 和 Draw.io / Excalidraw 时钟复位树。`crg-gen` 从评审通过的 Excel 生成 CRG RTL 和 SDC。此版本未包含 `upf-gen`、`io-top-gen` 或 `noc-gen`。
+`crg-design-gen` 将需求表转成设计 Excel 和 Draw.io / Excalidraw 时钟复位树。评审通过后，可在 `vibe_soc` 仓库内使用 `crg-gen` 从 Excel 生成 CRG RTL 和 SDC。`crg-gen`、`vibe-soc-loop` 和 `soc-pipeline` 是 `vibe_soc` 仓库专用技能，插件及其生成的项目均未包含。此版本未包含 `upf-gen`、`io-top-gen` 或 `noc-gen`。
 
 插件另有 `get-started` 入门技能。
 

@@ -8,7 +8,7 @@ SoC design workflows
 
 **详情文案**
 
-Vibe SoC bundles 15 skills for project setup, RTL integration, register and memory-map generation, clock/reset design, WaveDrom diagrams, verification, synthesis, and physical design handoff. Local MCP tools can scaffold a new project directly from the plugin. EDA execution requires a configured local toolchain and any applicable licenses. Vibe SoC (vibe-soc) is an open-source plugin in siliconpeasant/vibe_soc. The private GitHub repository siliconpeasant/agentic-soc is a separate project. This plugin does not use, include, or distribute its contents.
+Vibe SoC bundles 12 skills for project setup, RTL integration, register and memory-map generation, clock/reset design, WaveDrom diagrams, verification, synthesis, and physical design handoff. Local MCP tools can scaffold a new project directly from the plugin. EDA execution requires a configured local toolchain and any applicable licenses. Vibe SoC (vibe-soc) is an open-source plugin in siliconpeasant/vibe_soc. The private GitHub repository siliconpeasant/agentic-soc is a separate project. This plugin does not use, include, or distribute its contents.
 
 This release excludes `upf-gen`, `io-top-gen`, and `noc-gen`.
 
